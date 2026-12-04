@@ -6,7 +6,9 @@ open problem with an exact Lean statement.
 
 Input 2: a text file of statement names already settled elsewhere (proved,
 refuted or shown misstated), one per line, so nobody spends compute on them.
-The sweep workstream keeps it current.
+Statements named in the leading `statement: <name>` lines of a sweeps/*.md
+file are dropped too: that is where the sweep workstream
+records what it finds.
 
 Input 3: Proofs/ in this repository: statements settled here are dropped too.
 
@@ -65,9 +67,21 @@ def settled_here():
     return done
 
 
+def settled_by_sweeps():
+    done = set()
+    for f in (ROOT / "sweeps").glob("*.md"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^statement:\s*(\S+)\s*$", line)
+            if not m:
+                break
+            done.add(m.group(1))
+    return done
+
+
 def main():
     src = pathlib.Path(sys.argv[1]) / "FormalConjectures"
     elsewhere = {l.strip() for l in open(sys.argv[2], encoding="utf-8") if l.strip()}
+    elsewhere |= settled_by_sweeps()
     here = settled_here()
     out = ROOT / "problems" / "unsolved.tsv"
     tasks = {}

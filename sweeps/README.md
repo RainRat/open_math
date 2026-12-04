@@ -1,5 +1,11 @@
 # sweeps
 
-One file per problem, named after its statement (dots as underscores), e.g.
-`Erdos123_erdos_123.md`: evidence that the problem is already settled
-somewhere, with the citation.
+Problems from the list found to be settled already somewhere. One file per
+source, named after a statement it settles (dots as underscores). The first
+lines name every statement it settles, one per line:
+
+    statement: Erdos123.erdos_123
+    statement: Erdos123.erdos_123.variants.foo
+
+then the citation and what was checked. `scripts/list_unsolved.py` drops
+every statement named here from `problems/unsolved.tsv`.

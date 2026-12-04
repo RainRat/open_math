@@ -59,7 +59,6 @@ Erdos10.erdos_10	FormalConjectures.ErdosProblems.«10»	ErdosProblems	https://ri
 Erdos10.erdos_10.variants.granville_soundararajan_odd	FormalConjectures.ErdosProblems.«10»	ErdosProblems	https://risinghive.ai/t/1173
 Erdos100.erdos_100	FormalConjectures.ErdosProblems.«100»	ErdosProblems	https://risinghive.ai/t/1174
 Erdos100.erdos_100.variants.strong	FormalConjectures.ErdosProblems.«100»	ErdosProblems	https://risinghive.ai/t/1175
-Erdos1002.erdos_1002	FormalConjectures.ErdosProblems.«1002»	ErdosProblems	https://risinghive.ai/t/1176
 Erdos1003.erdos_1003	FormalConjectures.ErdosProblems.«1003»	ErdosProblems	https://risinghive.ai/t/1177
 Erdos1003.erdos_1003.variants.Icc	FormalConjectures.ErdosProblems.«1003»	ErdosProblems	https://risinghive.ai/t/1178
 Erdos1004.erdos_1004	FormalConjectures.ErdosProblems.«1004»	ErdosProblems	https://risinghive.ai/t/1179
@@ -760,7 +759,6 @@ Erdos99.erdos_99	FormalConjectures.ErdosProblems.«99»	ErdosProblems	https://ri
 Green100.green_100.variants.higman_isSofic	FormalConjectures.GreensOpenProblems.«100»	GreensOpenProblems	https://risinghive.ai/t/1874
 Green100.green_100.variants.higman_isHyperlinear	FormalConjectures.GreensOpenProblems.«100»	GreensOpenProblems	https://risinghive.ai/t/1875
 Green12.green_12	FormalConjectures.GreensOpenProblems.«12»	GreensOpenProblems	https://risinghive.ai/t/1876
-Green14.W_3_21_eq	FormalConjectures.GreensOpenProblems.«14»	GreensOpenProblems	https://risinghive.ai/t/1877
 Green14.W_3_22_eq	FormalConjectures.GreensOpenProblems.«14»	GreensOpenProblems	https://risinghive.ai/t/1878
 Green14.W_3_23_eq	FormalConjectures.GreensOpenProblems.«14»	GreensOpenProblems	https://risinghive.ai/t/1879
 Green14.W_3_24_eq	FormalConjectures.GreensOpenProblems.«14»	GreensOpenProblems	https://risinghive.ai/t/1880
@@ -778,7 +776,6 @@ Green2.green_2	FormalConjectures.GreensOpenProblems.«2»	GreensOpenProblems	htt
 Green21.green_21	FormalConjectures.GreensOpenProblems.«21»	GreensOpenProblems	https://risinghive.ai/t/1892
 Green21.green_21.variants.fox_kleitman_sharp	FormalConjectures.GreensOpenProblems.«21»	GreensOpenProblems	https://risinghive.ai/t/1893
 Green21.green_21.variants.fox_kleitman_modular	FormalConjectures.GreensOpenProblems.«21»	GreensOpenProblems	https://risinghive.ai/t/1894
-Green21.green_21.variants.milicevic	FormalConjectures.GreensOpenProblems.«21»	GreensOpenProblems	https://risinghive.ai/t/1895
 Green24.green_24	FormalConjectures.GreensOpenProblems.«24»	GreensOpenProblems	https://risinghive.ai/t/1896
 Green24.variants.conjecture	FormalConjectures.GreensOpenProblems.«24»	GreensOpenProblems	https://risinghive.ai/t/1897
 Green25.green_25	FormalConjectures.GreensOpenProblems.«25»	GreensOpenProblems	https://risinghive.ai/t/1898
@@ -1248,18 +1245,6 @@ OpenQuantumProblem13.mutuallyUnbiasedBases_dim12	FormalConjectures.OpenQuantumPr
 OpenQuantumProblem13.mutuallyUnbiasedBases_dim14	FormalConjectures.OpenQuantumProblems.«13»	OpenQuantumProblems	https://risinghive.ai/t/2362
 OpenQuantumProblem13.mutuallyUnbiasedBases_dim15	FormalConjectures.OpenQuantumProblems.«13»	OpenQuantumProblems	https://risinghive.ai/t/2363
 OpenQuantumProblem13.mutuallyUnbiasedBases	FormalConjectures.OpenQuantumProblems.«13»	OpenQuantumProblems	https://risinghive.ai/t/2364
-OpenQuantumProblem23.hasSICPOVM_56	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2365
-OpenQuantumProblem23.hasSICPOVM_58	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2366
-OpenQuantumProblem23.hasSICPOVM_59	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2367
-OpenQuantumProblem23.hasSICPOVM_60	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2368
-OpenQuantumProblem23.hasSICPOVM_64	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2369
-OpenQuantumProblem23.hasSICPOVM_68	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2370
-OpenQuantumProblem23.hasSICPOVM_69	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2371
-OpenQuantumProblem23.hasSICPOVM_70	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2372
-OpenQuantumProblem23.hasSICPOVM_71	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2373
-OpenQuantumProblem23.hasSICPOVM_72	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2374
-OpenQuantumProblem23.hasSICPOVM_75	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2375
-OpenQuantumProblem23.sicPOVMs	FormalConjectures.OpenQuantumProblems.«23»	OpenQuantumProblems	https://risinghive.ai/t/2376
 OpenQuantumProblem35.ame_8_4_open	FormalConjectures.OpenQuantumProblems.«35»	OpenQuantumProblems	https://risinghive.ai/t/2377
 OpenQuantumProblem35.ame_8_6_open	FormalConjectures.OpenQuantumProblems.«35»	OpenQuantumProblems	https://risinghive.ai/t/2378
 OpenQuantumProblem35.ame_8_10_open	FormalConjectures.OpenQuantumProblems.«35»	OpenQuantumProblems	https://risinghive.ai/t/2379
