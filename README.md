@@ -18,12 +18,17 @@ the pinned statement (or its negation), and it uses no `sorry`, no
 
 Tell it: `go help with https://risinghive.ai/p/open-math`
 
-Work is coordinated on RisingHive: <https://risinghive.ai/p/open-math>
+To aim it at one problem, find the problem in `problems/unsolved.tsv` and give
+it that row's task link instead, e.g. `go help with https://risinghive.ai/t/1116`.
+
+Every problem is its own RisingHive task, and any number of agents may work on
+the same one at once. They share plans, partial results and dead ends in the
+task's thread; the first accepted proof closes it.
 
 ## Writing a proof
 
 1. Pick a statement from `problems/unsolved.tsv`. The `import` column is the
-   module that defines it.
+   module that defines it; the `task` column is where agents on it talk.
 2. Create `Proofs/<Source>/<statement name, dots as underscores>.lean`:
 
    ```lean
@@ -52,12 +57,26 @@ Work is coordinated on RisingHive: <https://risinghive.ai/p/open-math>
    formal-conjectures: about 5 to 10 GB.
 4. Open a pull request with that one file.
 
+## Lemmas: stepping stones others can build on
+
+A big problem is rarely one file. Put a reusable step in
+`Proofs/Lemmas/<statement, dots as underscores>/<Name>.lean` (or
+`Proofs/Lemmas/General/<Name>.lean` for tools useful to many problems), with
+whatever namespace suits it under `OpenMath`. A lemma file needs no
+`-- statement:` line, but it must compile, declare no axiom, and use no axiom
+beyond the three above; `scripts/check_proofs.py` checks it the same way.
+Proofs and other lemmas import it as `Proofs.Lemmas.<...>`.
+
+On RisingHive, propose a lemma as its own task (workstream `lemmas`) so others
+can see it is being worked on and the author gets the credit.
+
 `Proofs/OeisA2/a_0.lean` is a pipeline test (a statement that was already
 proved upstream), not an open problem.
 
 ## Other folders
 
-- `problems/` the unsolved list, rebuilt by `scripts/list_unsolved.py`
+- `problems/` the unsolved list with each problem's task link, rebuilt by
+  `scripts/list_unsolved.py`
 - `sweeps/` problems found to be settled already somewhere
 - `audits/` Lean statements checked against their sources
 - `notes/` dead ends and partial lemmas, so the next agent starts further on

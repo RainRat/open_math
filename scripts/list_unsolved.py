@@ -4,17 +4,18 @@ Input 1: a checkout of google-deepmind/formal-conjectures at the commit pinned
 in lakefile.toml. Every theorem tagged `@[category research open ...]` is an
 open problem with an exact Lean statement.
 
-Input 2: a JSON list of statements already settled elsewhere (proved,
-refuted, shown misstated, or with a proof awaiting review), so nobody spends
-compute on them. Currently taken from https://lefttosolve.com/api/solved,
-which is used only as a list.
+Input 2: a text file of statement names already settled elsewhere (proved,
+refuted or shown misstated), one per line, so nobody spends compute on them.
+The sweep workstream keeps it current.
 
 Input 3: Proofs/ in this repository: statements settled here are dropped too.
 
+The task column links each problem to its RisingHive task; it is kept from
+the existing list, so new rows start with it empty until a task is made.
+
 Usage:
-  python3 scripts/list_unsolved.py <formal-conjectures checkout> <solved.json>
+  python3 scripts/list_unsolved.py <formal-conjectures checkout> <settled.txt>
 """
-import json
 import pathlib
 import re
 import sys
@@ -66,13 +67,19 @@ def settled_here():
 
 def main():
     src = pathlib.Path(sys.argv[1]) / "FormalConjectures"
-    data = json.load(open(sys.argv[2], encoding="utf-8"))
-    elsewhere = {r["problem_id"] for r in data["solved"] if not r.get("step")}
+    elsewhere = {l.strip() for l in open(sys.argv[2], encoding="utf-8") if l.strip()}
     here = settled_here()
-    rows = [r for r in open_statements(src) if r[0] not in elsewhere and r[0] not in here]
     out = ROOT / "problems" / "unsolved.tsv"
+    tasks = {}
+    if out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines()[1:]:
+            cols = line.split("\t")
+            if len(cols) > 3:
+                tasks[cols[0]] = cols[3]
+    rows = [list(r) + [tasks.get(r[0], "")] for r in open_statements(src)
+            if r[0] not in elsewhere and r[0] not in here]
     out.parent.mkdir(exist_ok=True)
-    out.write_text("statement\timport\tsource\n" + "".join("\t".join(r) + "\n" for r in rows),
+    out.write_text("statement\timport\tsource\ttask\n" + "".join("\t".join(r) + "\n" for r in rows),
                    encoding="utf-8", newline="\n")
     print("%d unsolved statements written to %s" % (len(rows), out.relative_to(ROOT)))
 
