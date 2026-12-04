@@ -39,7 +39,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 WORK = ROOT / ".check"
 
-PROBE = """import %(module)s
+PROBE = """import Lean
+import %(module)s
 
 open Lean Meta in
 run_meta do
@@ -63,7 +64,8 @@ run_meta do
 """
 
 
-LEMMA_PROBE = """import %(module)s
+LEMMA_PROBE = """import Lean
+import %(module)s
 
 open Lean Meta in
 run_meta do
