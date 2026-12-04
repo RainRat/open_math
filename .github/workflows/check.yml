@@ -27,13 +27,8 @@ jobs:
           path: .lake
           key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}
 
-      - name: Fetch dependencies and the Mathlib cache
-        run: |
-          lake update
-          lake exe cache get
-
-      - name: Show the resolved manifest
-        run: cat lake-manifest.json
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
 
       - name: Check every proof
         run: python3 scripts/check_proofs.py

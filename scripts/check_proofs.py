@@ -1,7 +1,12 @@
 """Check every proof in Proofs/ against its formal-conjectures statement.
 
-A proof of the statement `Foo.bar` lives in Proofs/Foo/bar.lean and declares,
-inside `namespace OpenMath.Foo.bar`, exactly one of
+A proof file lives anywhere under Proofs/ (by convention
+Proofs/<Source>/<statement name with dots as underscores>.lean). Its first
+line names the formal-conjectures statement it settles:
+
+    -- statement: Foo.bar
+
+and inside `namespace OpenMath.Foo.bar` it declares exactly one of
 
     theorem solved  : type_of% @Foo.bar := ...      -- the statement is true
     theorem refuted : ¬ type_of% @Foo.bar := ...    -- the statement is false
@@ -17,6 +22,7 @@ For each file this script writes a small Lean file that
 Usage: python3 scripts/check_proofs.py [Proofs/Foo/bar.lean ...]
 With no arguments it checks every file under Proofs/. Exit code 1 on any failure.
 """
+import json
 import pathlib
 import re
 import subprocess
@@ -31,8 +37,8 @@ PROBE = """import %(module)s
 open Lean Meta in
 run_meta do
   let env ← getEnv
-  let stmtName := "%(stmt)s".toName
-  let proofName := "%(proof)s".toName
+  let stmtName := %(stmt_q)s
+  let proofName := %(proof_q)s
   let some s := env.find? stmtName | throwError "statement {stmtName} not found"
   let some p := env.find? proofName | throwError "proof {proofName} not found"
   let some idx := env.getModuleIdxFor? stmtName | throwError "statement is not imported"
@@ -51,8 +57,17 @@ run_meta do
 
 
 def lean_name(path):
-    rel = path.relative_to(ROOT / "Proofs").with_suffix("")
-    return ".".join(rel.parts)
+    first = path.read_text(encoding="utf-8").splitlines()[:1]
+    m = re.match(r"^--\s*statement:\s*(\S+)\s*$", first[0]) if first else None
+    return m.group(1) if m else None
+
+
+def name_literal(name):
+    """A Lean `Name` literal for a dotted name, keeping «» components whole."""
+    expr = "Name.anonymous"
+    for part in re.findall(r"«[^»]*»|[^.]+", name):
+        expr = "Name.str (%s) %s" % (expr, json.dumps(part.strip("«»"), ensure_ascii=False))
+    return "(%s)" % expr
 
 
 def module_name(path):
@@ -62,6 +77,8 @@ def module_name(path):
 
 def check(path):
     name = lean_name(path)
+    if not name:
+        return False, "the first line must be `-- statement: <formal-conjectures name>`"
     text = path.read_text(encoding="utf-8")
     kinds = [k for k in ("solved", "refuted") if re.search(r"\btheorem\s+%s\b" % k, text)]
     if len(kinds) != 1:
@@ -82,7 +99,8 @@ def check(path):
     # file could hijack), require the statement to come from formal-conjectures,
     # and require the proof's type to be the statement (or its negation).
     probe.write_text(PROBE % {
-        "module": module_name(path), "stmt": name, "proof": proof,
+        "module": module_name(path), "stmt_q": name_literal(name),
+        "proof_q": name_literal(proof), "proof": proof,
         "negate": "true" if kind == "refuted" else "false"}, encoding="utf-8")
     run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT,
                          capture_output=True, text=True)
