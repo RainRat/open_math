@@ -65,11 +65,17 @@ lemma primeFactor_right_le (k₁ k₂ n₁ n₂ : ℕ) (hn : n₁ + k₁ ≤ n�
 /-- A shared large prime bounds the gap between the two blocks. -/
 lemma large_prime_le_gap {p k₁ k₂ n₁ n₂ i j : ℕ}
     (h₃ : n₁ + k₁ ≤ n₂) (hi : i ∈ Finset.Icc 1 k₁) (hj : j ∈ Finset.Icc 1 k₂)
-    (hpi : p ∣ n₁ + i) (hpj : p ∣ n₂ + j) (hpbig : k₁ + k₂ < p) :
+    (hpi : p ∣ n₁ + i) (hpj : p ∣ n₂ + j) :
     p ≤ n₂ - n₁ + k₂ - 1 := by
+  have hi1 : 1 ≤ i := (Finset.mem_Icc.mp hi).1
+  have hp_pos : 0 < p := by
+    by_contra h
+    have hp0 : p = 0 := by omega
+    subst p
+    simp at hpi
+    omega
   obtain ⟨a, ha⟩ := hpi
   obtain ⟨b, hb⟩ := hpj
-  have hi1 : 1 ≤ i := (Finset.mem_Icc.mp hi).1
   have hi2 : i ≤ k₁ := (Finset.mem_Icc.mp hi).2
   have hj1 : 1 ≤ j := (Finset.mem_Icc.mp hj).1
   have hj2 : j ≤ k₂ := (Finset.mem_Icc.mp hj).2
@@ -77,7 +83,7 @@ lemma large_prime_le_gap {p k₁ k₂ n₁ n₂ i j : ℕ}
   have hle_ab : a ≤ b := by
     by_contra h
     have hba : b < a := by omega
-    have hmul : p * b < p * a := Nat.mul_lt_mul_of_pos_left hba (by omega)
+    have hmul : p * b < p * a := Nat.mul_lt_mul_of_pos_left hba hp_pos
     rw [← ha, ← hb] at hmul
     omega
   have hm : (n₂ + j) - (n₁ + i) = p * (b - a) := by
